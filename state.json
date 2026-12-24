@@ -1,0 +1,76 @@
+{
+  "005930": {
+    "name": "삼성전자",
+    "params": {
+      "ema_len": 10,
+      "atr_mult": 2.5,
+      "rsi_ob": 75.0,
+      "lookback": 22
+    },
+    "wf_grade": "보통",
+    "wf_pos_ratio": 50.0,
+    "wf_avg_sharpe": 1.07,
+    "last_wf_date": "2026-12-24",
+    "last_data_date": "2026-12-24",
+    "last_close": 183600.0,
+    "last_stop_px": 187047.06,
+    "last_signal_date": null,
+    "last_signals": []
+  },
+  "000660": {
+    "name": "SK하이닉스",
+    "params": {
+      "ema_len": 10,
+      "atr_mult": 2.8,
+      "rsi_ob": 72.5,
+      "lookback": 18
+    },
+    "wf_grade": "안정",
+    "wf_pos_ratio": 75.0,
+    "wf_avg_sharpe": 1.35,
+    "last_wf_date": "2026-12-24",
+    "last_data_date": "2026-12-24",
+    "last_close": 1177000.0,
+    "last_stop_px": 1208280.53,
+    "last_signal_date": null,
+    "last_signals": []
+  },
+  "005380": {
+    "name": "현대차",
+    "params": {
+      "ema_len": 15,
+      "atr_mult": 2.2,
+      "rsi_ob": 70.0,
+      "lookback": 18
+    },
+    "wf_grade": "안정",
+    "wf_pos_ratio": 75.0,
+    "wf_avg_sharpe": 1.02,
+    "last_wf_date": "2026-12-24",
+    "last_data_date": "2026-12-24",
+    "last_close": 325500.0,
+    "last_stop_px": 301852.36,
+    "last_signal_date": null,
+    "last_signals": []
+  },
+  "NVDA": {
+    "name": "엔비디아",
+    "params": {
+      "ema_len": 15,
+      "atr_mult": 2.0,
+      "rsi_ob": 72.5,
+      "lookback": 14
+    },
+    "wf_grade": "보통",
+    "wf_pos_ratio": 50.0,
+    "wf_avg_sharpe": 0.02,
+    "last_wf_date": "2026-12-24",
+    "last_data_date": "2026-12-23",
+    "last_close": 140.81,
+    "last_stop_px": 134.22,
+    "last_signal_date": "2026-12-23",
+    "last_signals": [
+      "B2 추세전환 본매수(50%)"
+    ]
+  }
+}

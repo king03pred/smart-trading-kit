@@ -12,7 +12,7 @@
     "wf_avg_sharpe": 1.07,
     "last_wf_date": "2026-12-24",
     "last_data_date": "2026-12-24",
-    "last_close": 183600.0,
+    "last_close": 183900.0,
     "last_stop_px": 187047.06,
     "last_signal_date": null,
     "last_signals": []
@@ -30,7 +30,7 @@
     "wf_avg_sharpe": 1.35,
     "last_wf_date": "2026-12-24",
     "last_data_date": "2026-12-24",
-    "last_close": 1177000.0,
+    "last_close": 1175000.0,
     "last_stop_px": 1208280.53,
     "last_signal_date": null,
     "last_signals": []
@@ -48,7 +48,7 @@
     "wf_avg_sharpe": 1.02,
     "last_wf_date": "2026-12-24",
     "last_data_date": "2026-12-24",
-    "last_close": 325500.0,
+    "last_close": 326000.0,
     "last_stop_px": 301852.36,
     "last_signal_date": null,
     "last_signals": []

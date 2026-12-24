@@ -928,11 +928,188 @@ def build_walk_forward_chart(folds_df: pd.DataFrame, oos_curve_df: pd.DataFrame)
     return fig
 
 
+
+MOBILE_RESPONSIVE_CSS = """
+<style>
+/* 기본: 데스크톱 레이아웃 유지 + 가로 넘침 방지 */
+[data-testid="stAppViewContainer"],
+.main {
+    overflow-x: hidden;
+}
+
+/* 모바일·태블릿 세로 화면 반응형 스타일 (768px 이하) */
+@media (max-width: 768px) {
+    /* 페이지 전체 좌우·상단 여백 축소 */
+    [data-testid="stAppViewBlockContainer"],
+    .main .block-container {
+        padding-top: 1.25rem !important;
+        padding-bottom: 2rem !important;
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+        max-width: 100% !important;
+    }
+
+    /* 가로 오버플로우 방지 (표·탭은 자체 스크롤 허용) */
+    html,
+    body,
+    [data-testid="stAppViewContainer"],
+    .main {
+        overflow-x: hidden !important;
+        max-width: 100vw !important;
+    }
+
+    /* 제목 크기 축소 및 자연스러운 줄바꿈 */
+    h1 {
+        font-size: 1.35rem !important;
+        line-height: 1.35 !important;
+        margin-bottom: 0.5rem !important;
+        word-break: keep-all;
+    }
+    h2 {
+        font-size: 1.15rem !important;
+        line-height: 1.35 !important;
+        word-break: keep-all;
+    }
+    h3 {
+        font-size: 1.05rem !important;
+        line-height: 1.35 !important;
+        word-break: keep-all;
+    }
+    h4 {
+        font-size: 0.95rem !important;
+        line-height: 1.35 !important;
+        word-break: keep-all;
+    }
+
+    /* 다단 컬럼: 기본 1열 스택, 좁은 화면에서 겹침 방지 */
+    [data-testid="stHorizontalBlock"] {
+        flex-wrap: wrap !important;
+        gap: 0.5rem !important;
+    }
+    [data-testid="stHorizontalBlock"] > [data-testid="column"],
+    [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+        flex: 1 1 100% !important;
+        min-width: 100% !important;
+        width: 100% !important;
+    }
+
+    /* KPI 메트릭 카드 포함 행: 2열 컴팩트 그리드 (홀수 마지막 카드는 전체 폭) */
+    [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) > [data-testid="column"],
+    [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) > [data-testid="stColumn"] {
+        flex: 1 1 calc(50% - 0.5rem) !important;
+        min-width: calc(50% - 0.5rem) !important;
+        width: calc(50% - 0.5rem) !important;
+    }
+    [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) > [data-testid="column"]:last-child:nth-child(odd),
+    [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) > [data-testid="stColumn"]:last-child:nth-child(odd) {
+        flex: 1 1 100% !important;
+        min-width: 100% !important;
+        width: 100% !important;
+    }
+
+    /* KPI 메트릭 카드 내부 스타일: 잘림 방지 및 가독성 개선 */
+    [data-testid="stMetric"] {
+        background: rgba(128, 128, 128, 0.08);
+        border: 1px solid rgba(128, 128, 128, 0.18);
+        border-radius: 0.65rem;
+        padding: 0.65rem 0.75rem !important;
+    }
+    [data-testid="stMetricLabel"] {
+        font-size: 0.76rem !important;
+        white-space: normal !important;
+        word-break: keep-all;
+    }
+    [data-testid="stMetricValue"] {
+        font-size: 1.18rem !important;
+        line-height: 1.25 !important;
+        overflow-wrap: anywhere;
+    }
+    [data-testid="stMetricDelta"] {
+        font-size: 0.72rem !important;
+    }
+
+    /* 탭: 가로 스와이프 스크롤 허용 */
+    [data-baseweb="tab-list"] {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none;
+        gap: 0.25rem !important;
+        padding-bottom: 0.15rem;
+    }
+    [data-baseweb="tab-list"]::-webkit-scrollbar {
+        display: none;
+    }
+    [data-baseweb="tab"] {
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+        font-size: 0.85rem !important;
+        padding: 0.5rem 0.75rem !important;
+    }
+
+    /* 버튼: 터치 친화적 크기 및 전체 너비 */
+    .stButton > button,
+    .stDownloadButton > button {
+        width: 100% !important;
+        min-height: 2.75rem !important;
+        font-size: 0.92rem !important;
+        padding: 0.55rem 0.85rem !important;
+    }
+
+    /* 표·데이터프레임: 가로 스크롤 유지 */
+    [data-testid="stDataFrame"],
+    [data-testid="stTable"] {
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    /* Plotly 차트: 화면 폭 맞춤 및 과도한 세로 길이 시 내부 스크롤로 서브플롯 잘림 방지 */
+    [data-testid="stPlotlyChart"],
+    [data-testid="stPlotlyChart"] .js-plotly-plot,
+    [data-testid="stPlotlyChart"] .plot-container {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    [data-testid="stPlotlyChart"] {
+        overflow-x: auto !important;
+        max-height: 75vh !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    /* 알림 박스(성공/안내/경고) 여백 조정 */
+    [data-testid="stAlert"] {
+        padding: 0.65rem 0.8rem !important;
+        font-size: 0.86rem !important;
+        line-height: 1.45 !important;
+    }
+}
+
+/* 초소형 화면 (480px 이하): KPI도 1열 또는 콤팩트 폰트 미세 조정 */
+@media (max-width: 480px) {
+    [data-testid="stMetricValue"] {
+        font-size: 1.05rem !important;
+    }
+    h1 {
+        font-size: 1.2rem !important;
+    }
+}
+</style>
+"""
+
 # ---------------------------------------------------------------------------
 # 6. Streamlit 대시보드 UI
 # ---------------------------------------------------------------------------
 def main() -> None:
-    st.set_page_config(page_title="3단계 스마트 매수·매도 최적화 대시보드", layout="wide")
+    st.set_page_config(
+        page_title="3단계 스마트 매수·매도 최적화 대시보드",
+        layout="wide",
+        initial_sidebar_state="auto",
+    )
+    st.markdown(MOBILE_RESPONSIVE_CSS, unsafe_allow_html=True)
     st.title("3단계 스마트 매수·매도 지표 — 최적화 & 워크포워드 검증 대시보드")
 
     defaults = {"ema_len": 20, "atr_mult": 2.5, "rsi_os": 30.0, "rsi_ob": 70.0, "lookback": 22}
